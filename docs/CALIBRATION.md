@@ -2,7 +2,7 @@
 
 目标：把示例 profile 调整到你的应用上，使 `runtime/logs/server.log` 稳定出现 `QR updated: version=...`，必要时让 OCR 读数与事件记录正确。
 
-> 约定：以下命令都在项目根目录执行；`config\my.local.json` 是你从示例复制出来的**本地 profile**（已被 `.gitignore` 忽略）。把示例里的窗口标题/进程/文案换成你的真实值，不要提交到 git。
+> 约定：以下命令都在项目根目录执行；`config\my.local.json` 是你从示例复制出来的**本地 profile**。请把示例里的窗口标题/进程/文案换成你的真实值。
 
 ## 0. 先明确你的采集方式
 
@@ -186,5 +186,5 @@ button_rel_qr = [ (button_x - bbox_x0) / qrW , (button_y - bbox_y0) / qrH ]
 
 ## 9. 安全提醒
 
-- 校准用的 `config\*.local.json`、`runtime/`（含真实二维码帧、token、事件记录）与 `secrets/passwords.txt` 都不要提交。
+- 校准用的 `config\*.local.json`、`runtime/`（含真实二维码帧、token、事件记录）与 `secrets/passwords.txt` 含真实数据，请妥善保管。
 - 公网入口务必保留密码门 + 随机路径 token；密码文件按需轮换；不要把带 token 的链接发到公开群。

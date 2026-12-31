@@ -25,7 +25,7 @@
 copy config\desktop_payload_qr.example.json config\my_new_scenario.local.json
 ```
 
-`config/*.local.json` 与 `config/my_*.json` 已被 `.gitignore` 忽略，真实场景配置不要提交。
+`config/*.local.json` 与 `config/my_*.json` 用于保存本地真实场景配置。
 
 ## 3. 最小必填字段
 
@@ -94,7 +94,7 @@ copy config\desktop_payload_qr.example.json config\my_new_scenario.local.json
 ### 4.4 密码
 
 - `secrets/passwords.txt` 每行一个数字密码（默认 4 位；`auth.password_length` 可改），按自然日 00:00 从上到下轮换；用尽锁定；追加立即解锁（详见 README「访问密码与安全」）。
-- 示例 `1234` 只是占位，请改掉；不要把真实密码文件提交。
+- 示例 `1234` 只是占位，请改掉。
 
 ### 4.5 公网入口
 
@@ -130,7 +130,7 @@ python -m screenpass.workflow --config config\my_new_scenario.local.json status
 
 改完后请同步更新 `tests/test_core.py`（纯 stdlib unittest，CI 在 windows-latest 3.11/3.12 上跑）。
 
-## 7. 一个已脱敏的完整例子：桌面取件码（静态窗口，无 OCR）
+## 7. 完整例子：桌面取件码（静态窗口，无 OCR）
 
 ```json
 {

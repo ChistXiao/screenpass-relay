@@ -6,7 +6,7 @@
 
 ![页面预览（演示数据）](docs/preview.png)
 
-> 预览图使用**模拟数据**（示例品牌“示例屏码转发”、示例事件），仓库内不含任何真实门店、账号、密码、二维码载荷或取币记录。
+> 预览图使用**模拟数据**（示例品牌与示例事件）。
 
 ---
 
@@ -50,7 +50,7 @@
 - **访问密码按自然日轮换**：每晚本地 00:00 切到密码文件的下一行；用尽锁定；追加新密码立即解锁；状态持久化、旧状态自动迁移。
 - **固定子域公网入口（可选）**：内置 localtunnel 守护，只发布 `https://<subdomain>.loca.lt`；若服务端暂时给了随机名（旧会话未释放），杀掉重试，**链接不漂移**；公网 `/healthz` 连续失败自动重启隧道。`provider: "none"` 可完全关闭。
 - **一键启停**：`python -m screenpass.workflow --config <profile> start|stop|restart|status`，基于 `psutil` 精确匹配本 profile 的本项目进程，不误杀其他程序。
-- **完全配置驱动、默认脱敏**：品牌、文案、窗口标题、进程名、坐标比例、OCR 区域、颜色阈值、端口、token、子域、密码全部来自 profile；`runtime/`、`secrets/passwords.txt`、`config/*.local.json` 已被 `.gitignore` 排除。
+- **完全配置驱动**：品牌、文案、窗口标题、进程名、坐标比例、OCR 区域、颜色阈值、端口、token、子域、密码全部来自 profile。
 
 ---
 
@@ -125,7 +125,7 @@ pip install -r requirements.txt
 :: 需要 OCR 计数时（会包含基础依赖）
 pip install -r requirements-ocr.txt
 
-:: 复制密码示例并改成你自己的密码（该文件已被 .gitignore 忽略）
+:: 复制密码示例并改成你自己的密码
 copy secrets\passwords.example.txt secrets\passwords.txt
 
 :: 仅当使用 localtunnel 公网入口时需要
@@ -165,7 +165,7 @@ python -m screenpass.workflow --config config\example.json stop
 
 ## 快速开始 B：微信小程序窗口模式
 
-1. 复制一份本地 profile（已被 `.gitignore` 忽略，不会误提交）：
+1. 复制一份本地 profile：
 
    ```bat
    copy config\wechat_member_qr.example.json config\wechat_member_qr.local.json
@@ -243,7 +243,7 @@ python -m screenpass.workflow --config config\example.json stop
 
 ### 密码文件与轮换
 
-- 文件路径：`auth.password_file`（默认 `./secrets/passwords.txt`，相对路径按**项目根目录**解析；`secrets/passwords.txt` 被 git 忽略，只有 `passwords.example.txt` 入库）。
+- 文件路径：`auth.password_file`（默认 `./secrets/passwords.txt`，相对路径按**项目根目录**解析）。
 - 每行一个纯数字密码；长度由 `auth.password_length` 决定（默认 4）。空行、`#` 注释行忽略；行内可带注释（会提取独立的一组数字）。支持 UTF-8（含 BOM）、GB18030、UTF-16 自动识别。
 - **按自然日轮换**：从第一条开始，每个本地自然日使用一行；**每晚 00:00** 自动切到下一条。
   - 新装/无状态文件：第一条当日生效，至次日 00:00。
@@ -264,13 +264,8 @@ python -m screenpass.workflow --config config\example.json stop
 
 - 所有页面与 API 都在 `/q/<token>/` 下；`/healthz` 无鉴权但只暴露 `{ok, service, synced, gate}`。
 - `server.path_token` 为 `"auto"` 时，首次启动生成 `secrets.token_urlsafe(9)` 并写入 `runtime/state/token.txt`；也可填固定值（≥8 字符）或通过 `SCREENPASS_TOKEN` 指定。
-- 公网链接包含 token，请像对待密码一样保管；不要提交 `runtime/`。
+- 公网链接包含 token，请像对待密码一样保管；`runtime/` 目录请勿公开分享。
 - 页面响应带 CSP、`X-Frame-Options: DENY`、`no-store` 等安全头；品牌文案由服务端 HTML 转义后注入。
-
-### 仓库脱敏
-
-- 仓库内**没有**真实门店名、真实 URL/子域、token、密码、二维码载荷、取币/事件记录、截图或本机用户名路径；`docs/preview.png` 是用模拟数据现场生成的演示截图。
-- `runtime/`、`secrets/passwords.txt`、`secrets/*.txt`（除示例）、`config/*.local.json`、`config/my_*.json`、`.env*`、`node_modules/`、`__pycache__/` 均已忽略。
 
 ---
 
@@ -374,7 +369,7 @@ python -m screenpass.workflow --config config\example.json stop
 
 ## 运行时数据与 API
 
-### `runtime/` 布局（不提交）
+### `runtime/` 布局
 
 ```
 runtime/
