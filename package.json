@@ -1,0 +1,10 @@
+{
+  "name": "screenpass-relay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fixed-subdomain localtunnel helper for ScreenPass Relay",
+  "license": "MIT",
+  "dependencies": {
+    "localtunnel": "2.0.2"
+  }
+}

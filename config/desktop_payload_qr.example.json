@@ -1,0 +1,37 @@
+{
+  "profile": "desktop-payload-qr",
+  "runtime_dir": "./runtime",
+  "app": {
+    "name": "示例桌面收款码",
+    "brand_initial": "收",
+    "subtitle": "桌面端二维码 · 实时转发",
+    "page_title": "示例桌面收款码",
+    "qr_title": "收款码",
+    "qr_hint": "请使用对应 App 扫描下方二维码",
+    "footer": "ScreenPass Relay · 桌面窗口模式",
+    "quota_total": 0,
+    "show_events": false,
+    "notices": [
+      "· 页面会自动同步桌面上显示的二维码。",
+      "· 仅限本人授权设备使用，请勿公开分享链接。"
+    ]
+  },
+  "capture": {
+    "mode": "window",
+    "window_title_contains": "示例收款码窗口标题",
+    "process_exe": "example-ui.exe",
+    "interval_active_s": 0.8,
+    "interval_idle_s": 2.5,
+    "on_demand_max_age_s": 0.8
+  },
+  "actions": {
+    "restore_minimized": true,
+    "tab_refresh": { "enabled": false },
+    "value_refresh": { "enabled": false },
+    "decode_recovery": { "enabled": false }
+  },
+  "counter": { "enabled": false },
+  "auth": { "password_file": "./secrets/passwords.txt" },
+  "server": { "port": 8792, "path_token": "auto" },
+  "tunnel": { "provider": "none", "subdomain": "your-unique-subdomain" }
+}

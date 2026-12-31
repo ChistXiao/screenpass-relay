@@ -1,0 +1,35 @@
+{
+  "profile": "example",
+  "runtime_dir": "./runtime",
+  "app": {
+    "name": "示例屏码转发",
+    "brand_initial": "示",
+    "subtitle": "图片目录 → 网页实时转发",
+    "page_title": "示例屏码转发",
+    "qr_title": "示例二维码",
+    "qr_hint": "请将下方二维码对准扫码设备",
+    "footer": "ScreenPass Relay · 示例配置",
+    "quota_total": 0,
+    "show_events": false
+  },
+  "capture": {
+    "mode": "image_dir",
+    "interval_active_s": 1.0,
+    "interval_idle_s": 2.0,
+    "image_dir": {
+      "directory": "./runtime/inbox",
+      "pattern": "*.png",
+      "min_interval_s": 1.0
+    }
+  },
+  "actions": {
+    "restore_minimized": false,
+    "tab_refresh": { "enabled": false },
+    "value_refresh": { "enabled": false },
+    "decode_recovery": { "enabled": false }
+  },
+  "counter": { "enabled": false },
+  "auth": { "password_file": "./secrets/passwords.txt" },
+  "server": { "port": 8790, "path_token": "auto" },
+  "tunnel": { "provider": "none", "subdomain": "your-unique-subdomain" }
+}
