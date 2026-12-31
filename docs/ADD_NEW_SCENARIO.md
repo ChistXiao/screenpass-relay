@@ -25,7 +25,7 @@
 copy config\desktop_payload_qr.example.json config\my_new_scenario.local.json
 ```
 
-`config/*.local.json` 与 `config/my_*.json` 已被 `.gitignore` 忽略；真实场景配置不要提交。若要给仓库贡献一个**通用**示例，命名为 `config/<scenario>.example.json`，并确保其中只有占位/示例数据。
+`config/*.local.json` 与 `config/my_*.json` 已被 `.gitignore` 忽略，真实场景配置不要提交。
 
 ## 3. 最小必填字段
 
@@ -116,16 +116,7 @@ python -m screenpass.workflow --config config\my_new_scenario.local.json status
 - 浏览器：登录门 → 实时码可扫 → 换码自动跟随 → 额度/历史（若启用）。
 - 停止：`python -m screenpass.workflow --config config\my_new_scenario.local.json stop`。
 
-## 6. 贡献一个通用示例（可选）
-
-如果这个场景对别人也有价值，可以提交一个**完全脱敏**的 `config/<scenario>.example.json`：
-
-- 不含真实应用名、门店名、窗口标题、域名、token、密码、二维码载荷、事件记录、截图；
-- 窗口/进程/坐标用占位或明确标注“需校准”的示例值；
-- README 的「示例配置」表格加一行；
-- 不要提交 `runtime/`、`secrets/passwords.txt`、`config/*.local.json`。
-
-## 7. 代码级扩展点（需要改 Python 时）
+## 6. 代码级扩展点（需要改 Python 时）
 
 | 需求 | 位置 |
 | --- | --- |
@@ -139,7 +130,7 @@ python -m screenpass.workflow --config config\my_new_scenario.local.json status
 
 改完后请同步更新 `tests/test_core.py`（纯 stdlib unittest，CI 在 windows-latest 3.11/3.12 上跑）。
 
-## 8. 一个已脱敏的完整例子：桌面取件码（静态窗口，无 OCR）
+## 7. 一个已脱敏的完整例子：桌面取件码（静态窗口，无 OCR）
 
 ```json
 {

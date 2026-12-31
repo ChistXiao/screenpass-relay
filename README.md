@@ -271,7 +271,6 @@ python -m screenpass.workflow --config config\example.json stop
 
 - 仓库内**没有**真实门店名、真实 URL/子域、token、密码、二维码载荷、取币/事件记录、截图或本机用户名路径；`docs/preview.png` 是用模拟数据现场生成的演示截图。
 - `runtime/`、`secrets/passwords.txt`、`secrets/*.txt`（除示例）、`config/*.local.json`、`config/my_*.json`、`.env*`、`node_modules/`、`__pycache__/` 均已忽略。
-- 发布前可运行仓库自检（见[测试与 CI](#测试与-ci)）确认没有把运行数据带入提交。
 
 ---
 
@@ -496,15 +495,6 @@ CI：`.github/workflows/ci.yml` 在 `windows-latest` 上以 Python 3.11 / 3.12 �
 
 本地浏览器冒烟（可选，需安装 Playwright 与 Edge/Chrome）：使用 demo 配置验证了 登录门 → 实时二维码 → 倒计时 → 额度 400/30/370 → 两条历史（#2→#1）→ 错误密码提示 → 错误路径 404，页面无 JS 错误、无控制台错误。
 
-发布前自检建议：
-
-```bat
-git status --short
-git ls-files runtime secrets config
-```
-
-应只看到 `secrets/passwords.example.txt` 与 `config/*.example.json` / `config/example.json`，**不包含** `runtime/`、`secrets/passwords.txt`、`config/*.local.json`、`node_modules/`。
-
 ---
 
 ## 已知限制
@@ -518,29 +508,6 @@ git ls-files runtime secrets config
 - **模板与示例**：`web/page.html` 是单页原生 JS；文案/单位/额度完全由 profile 注入。页面展示的是最新一张二维码，不保留历史二维码图。
 - **OCR 为可选依赖**：未安装 `rapidocr-onnxruntime` 或加载失败时服务照常运行，`/api/status` 的 `ocr_enabled=false`，不会生成新事件，但历史事件与额度仍可显示。
 - **仅转发你有权访问的内容**：本项目不绕过任何访问控制、不破解应用、不替代官方接口；请只用于本人已授权设备与数据，并遵守所用在线服务的条款。
-
----
-
-## 发布到 GitHub
-
-本仓库已初始化 Git 并推送到 GitHub（`https://github.com/ChistXiao/screenpass-relay`）。若你基于本模板创建自己的仓库，发布前请确认 `git status` 里没有运行数据或真实配置：
-
-```bat
-git init
-git add .
-git status --short          :: 应只包含源码、示例配置、文档、测试与 .github
-git commit -m "Initial public release of ScreenPass Relay"
-```
-
-然后在 GitHub 新建空仓库，添加远端并推送：
-
-```bat
-git branch -M main
-git remote add origin https://github.com/<your-account>/screenpass-relay.git
-git push -u origin main
-```
-
-推送前确认以下内容**不在**提交里：`runtime/`、`secrets/passwords.txt`、任何 `config/*.local.json` / `config/my_*.json`、`node_modules/`、`.env*`、`__pycache__/`、真实截图/日志/二维码。
 
 ---
 
